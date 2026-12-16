@@ -41,3 +41,12 @@ original; it does not copy code from Finder or any other file manager.
 
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT),
 at your option.
+
+## Packaging (macOS)
+
+```sh
+rustup target add x86_64-apple-darwin aarch64-apple-darwin
+SIGN_IDENTITY="Developer ID Application: <Name> (<TEAMID>)" NOTARY_PROFILE=<profile> ./packaging/package-macos.sh
+```
+
+Produces a universal, signed and notarized `dist/Alcove-<version>-macos-universal.dmg` plus `SHA256SUMS.txt`. Without `SIGN_IDENTITY` it makes an ad-hoc signed build for local testing.
