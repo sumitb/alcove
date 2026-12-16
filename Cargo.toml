@@ -1,0 +1,27 @@
+[package]
+name="alcove"
+version="0.1.0"
+edition="2021"
+license = "MIT OR Apache-2.0"
+description = "A fast file manager for macOS, built in Rust."
+repository = "https://github.com/sumitb/alcove"
+[dependencies]
+eframe="0.31"
+winit="0.30"
+image={version="0.25",default-features=false,features=["png"]}
+chrono="0.4"
+trash="5"
+libc="0.2"
+egui-phosphor="0.9"
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSAppearance", "NSApplication", "NSColor", "NSColorSpace", "block2", "NSWorkspace", "NSImage", "NSGraphicsContext", "NSBitmapImageRep", "NSImageRep", "objc2-core-graphics"] }
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = {version="0.3.2", default-features=false, features=["NSArray","NSString","NSLocale"]}
+plist = "1"
+xattr = "1"
+[build-dependencies]
+cc = "1"
+[profile.dev]
+opt-level=1
+debug=0
